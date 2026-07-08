@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Flask API</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="hero text-center mb-5">
+
+        <span class="badge bg-warning text-dark px-3 py-2">
+            AWS EC2 Production Deployment
+        </span>
+
+        <h1 class="display-3 fw-bold mt-4">
+            Flask Production Server
+        </h1>
+
+        <p class="lead mt-3">
+            Gunicorn • Nginx • Unix Socket • systemd • AWS
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-6">
+
+            <div class="glass-card">
+
+                <h3 class="mb-4">
+                    <i class="bi bi-server"></i>
+                    Server Information
+                </h3>
+
+                <table class="table table-borderless text-white">
+
+                    <tr>
+                        <td><strong>Hostname</strong></td>
+                        <td>{{ server_info.hostname }}</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Operating System</strong></td>
+                        <td>{{ server_info.os }}</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Python</strong></td>
+                        <td>{{ server_info.python_version }}</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Environment</strong></td>
+                        <td>{{ server_info.environment }}</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Time</strong></td>
+                        <td>{{ server_info.time }}</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="glass-card">
+
+                <h3 class="mb-4">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                    Deployment Status
+                </h3>
+
+                <div class="status success">
+                    ✅ Flask Running Successfully
+                </div>
+
+                <div class="status success">
+                    ✅ Gunicorn Ready
+                </div>
+
+                <div class="status success">
+                    ✅ Nginx Ready
+                </div>
+
+                <div class="status success">
+                    ✅ Unix Socket Deployment
+                </div>
+
+                <div class="status success">
+                    ✅ AWS EC2
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="text-center mt-5">
+        <p>
+            Production Deployment Project | Flask + Gunicorn + Nginx + AWS
+        </p>
+    </footer>
+
+</div>
+
+</body>
+</html>
