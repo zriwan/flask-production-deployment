@@ -6,7 +6,6 @@ from datetime import datetime
 from flask import Flask, render_template, jsonify
 from dotenv import load_dotenv
 
-# Load environment variables
 load_dotenv()
 
 app = Flask(__name__)
@@ -15,6 +14,7 @@ app = Flask(__name__)
 @app.route("/")
 def home():
     server_info = {
+        "instance": os.getenv("INSTANCE_NAME", "Unknown"),
         "hostname": socket.gethostname(),
         "os": f"{platform.system()} {platform.release()}",
         "python_version": platform.python_version(),
@@ -30,6 +30,7 @@ def health():
     return jsonify({
         "status": "healthy",
         "application": "Flask Production API",
+        "instance": os.getenv("INSTANCE_NAME", "Unknown"),
         "hostname": socket.gethostname(),
         "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     })
@@ -39,7 +40,9 @@ def health():
 def about():
     return jsonify({
         "project": "Flask Production Deployment",
+        "instance": os.getenv("INSTANCE_NAME", "Unknown"),
         "server": "AWS EC2",
+        "hostname": socket.gethostname(),
         "web_server": "Nginx",
         "application_server": "Gunicorn",
         "communication": "Unix Socket",
@@ -48,9 +51,6 @@ def about():
     })
 
 
-# -------------------------
-# Start Flask Development Server
-# -------------------------
 if __name__ == "__main__":
     app.run(
         host="0.0.0.0",
